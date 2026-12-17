@@ -3,10 +3,10 @@
 	const PETITION_URL = '#';
 
 	const asks = [
-		{ title: 'Public hours again', copy: 'Open lap swim, family swim, and drop-in hours outside the school day, just like before.' },
-		{ title: 'Swim lessons for kids', copy: 'Bring back Park District learn-to-swim classes so every neighborhood kid gets water-safe.' },
-		{ title: 'Water aerobics & fitness', copy: 'Restore low-impact fitness classes for seniors and adults who relied on this pool.' },
-		{ title: 'Park District staffing', copy: 'Trained lifeguards and staff on deck, funded the way it always used to be.' }
+		{ icon: '/images/icons/icon-ring.png', title: 'Public hours again', copy: 'Open lap swim, family swim, and drop-in hours outside the school day, just like before.' },
+		{ icon: '/images/icons/icon-duck.png', title: 'Swim lessons for kids', copy: 'Bring back Park District learn-to-swim classes so every neighborhood kid gets water-safe.' },
+		{ icon: '/images/icons/icon-flippers.png', title: 'Water aerobics & fitness', copy: 'Restore low-impact fitness classes for seniors and adults who relied on this pool.' },
+		{ icon: '/images/icons/icon-lifejacket.png', title: 'Park District staffing', copy: 'Trained lifeguards and staff on deck, funded the way it always used to be.' }
 	];
 
 	const benefits = [
@@ -85,6 +85,19 @@
 			<span class="sun__face" />
 		</div>
 
+		<img
+			class="float-toy float-toy--duck"
+			src="/images/icons/icon-duck.png"
+			alt=""
+			aria-hidden="true"
+		/>
+		<img
+			class="float-toy float-toy--ring"
+			src="/images/icons/icon-ring.png"
+			alt=""
+			aria-hidden="true"
+		/>
+
 		<div class="hero__content">
 			<p class="hero__eyebrow">A Clarendon Park Advisory Council campaign</p>
 			<h1 class="hero__title">Let's bring back the<br /><span>Uplift Pool.</span></h1>
@@ -142,6 +155,7 @@
 		<div class="asks__grid">
 			{#each asks as ask, i}
 				<div class="ask-card reveal" use:reveal style="--delay:{i * 0.1}s">
+					<img class="ask-card__icon" src={ask.icon} alt="" aria-hidden="true" />
 					<h3>{ask.title}</h3>
 					<p>{ask.copy}</p>
 				</div>
@@ -411,9 +425,44 @@
 		}
 	}
 
+	.float-toy {
+		position: absolute;
+		width: clamp(60px, 8vw, 96px);
+		height: auto;
+		z-index: 1;
+		animation: bob 5s ease-in-out infinite;
+		filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+
+		&--duck {
+			bottom: 24%;
+			left: 7%;
+			width: clamp(56px, 7vw, 88px);
+			animation-duration: 5.5s;
+		}
+
+		&--ring {
+			bottom: 16%;
+			right: 10%;
+			width: clamp(48px, 6vw, 76px);
+			animation-duration: 4.5s;
+			animation-delay: 0.8s;
+		}
+	}
+
+	@keyframes bob {
+		0%,
+		100% {
+			transform: translateY(0) rotate(-6deg);
+		}
+		50% {
+			transform: translateY(-22px) rotate(6deg);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.sun__face,
-		.sun__rays {
+		.sun__rays,
+		.float-toy {
 			animation: none;
 		}
 	}
@@ -599,6 +648,14 @@
 		&:hover {
 			transform: translateY(-6px);
 			box-shadow: 0 16px 30px rgba(10, 77, 120, 0.14);
+		}
+
+		&__icon {
+			display: block;
+			width: 56px;
+			height: 56px;
+			object-fit: contain;
+			margin: 0 auto 0.75rem;
 		}
 
 		h3 {
