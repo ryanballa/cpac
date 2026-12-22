@@ -19,7 +19,7 @@
 
 	const timeline = [
 		{ year: 'Then', title: 'Open to everyone', copy: 'For years, the pool inside Uplift Community High School was staffed by the Chicago Park District and open to residents outside school hours — lap swim, lessons, water aerobics, and more.' },
-		{ year: '2020', title: 'The pandemic pause', copy: 'Like every CPS pool, it closed when schools shut down. That part made sense.' },
+		{ year: '2020', title: 'The pandemic pause', copy: 'Like every CPS pool, it closed when schools shut down.' },
 		{ year: 'Today', title: 'Still waiting', copy: 'Years later, the community hours have never come back. A five-lane, 25-yard pool sits unused while neighbors wait.' },
 		{ year: 'Next', title: 'Reopened, with your help', copy: 'A renewed agreement between CPS and the Park District could bring public hours back. That’s what this petition asks for.' }
 	];
@@ -27,9 +27,7 @@
 	const gallery = [
 		{ label: 'Uplift Community High School, home of the pool', src: '/images/uplift/exterior-sign.jpg' },
 		{ label: 'Lane lines in the deep end', src: '/images/uplift/pool2.jpeg' },
-		{ label: 'The shallow end, ready for swimmers', src: '/images/uplift/pool3.jpeg' },
-		{ label: 'Kids at a past swim lesson', src: null },
-		{ label: 'Neighbors using the pool, pre-2020', src: null }
+		{ label: 'The shallow end, ready for swimmers', src: '/images/uplift/pool3.jpeg' }
 	];
 
 	const bubblePositions = Array.from({ length: 14 }, (_, i) => ({
@@ -209,16 +207,10 @@
 		</p>
 		<div class="gallery__grid">
 			{#each gallery as item, i}
-				{#if item.src}
-					<figure class="photo-tile reveal" use:reveal style="--delay:{i * 0.08}s">
-						<img src={item.src} alt={item.label} />
-						<figcaption>{item.label}</figcaption>
-					</figure>
-				{:else}
-					<div class="img-placeholder reveal" use:reveal style="--delay:{i * 0.08}s">
-						<span class="img-placeholder__label">Add photo: {item.label}</span>
-					</div>
-				{/if}
+				<figure class="photo-tile reveal" use:reveal style="--delay:{i * 0.08}s">
+					<img src={item.src} alt={item.label} />
+					<figcaption>{item.label}</figcaption>
+				</figure>
 			{/each}
 		</div>
 	</section>
@@ -565,27 +557,6 @@
 
 		p {
 			line-height: 1.7;
-		}
-	}
-
-	.img-placeholder {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 0.75rem;
-		min-height: 200px;
-		border: 3px dashed darken($pool-blue, 5%);
-		border-radius: 1rem;
-		background: rgba(23, 146, 210, 0.07);
-		color: $pool-deep;
-		text-align: center;
-		padding: 1.5rem;
-
-		&__label {
-			font-size: 0.9rem;
-			font-weight: 600;
-			max-width: 14rem;
 		}
 	}
 
