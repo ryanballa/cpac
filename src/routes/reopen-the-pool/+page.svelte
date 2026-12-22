@@ -1,6 +1,5 @@
 <script>
-	// TODO: swap in the real external petition URL before launch.
-	const PETITION_URL = '#';
+	const PETITION_URL = 'https://c.org/nqH7zWXtQq';
 
 	const asks = [
 		{ icon: '/images/icons/icon-ring.png', title: 'Public hours again', copy: 'Open lap swim, family swim, and drop-in hours outside the school day, just like before.' },
@@ -105,7 +104,7 @@
 				District. It hasn't reopened to residents since the pandemic. Let's show there's demand
 				to change that.
 			</p>
-			<a class="cta-button" href={PETITION_URL}>Sign the petition</a>
+			<a class="cta-button" href={PETITION_URL} target="_blank" rel="noopener noreferrer">Sign the petition</a>
 			<p class="hero__note">You'll be taken to our external petition page.</p>
 		</div>
 
@@ -238,7 +237,7 @@
 				Add your name to show the Park District and CPS that Uptown wants this pool open to
 				residents again.
 			</p>
-			<a class="cta-button cta-button--large" href={PETITION_URL}>Sign the petition</a>
+			<a class="cta-button cta-button--large" href={PETITION_URL} target="_blank" rel="noopener noreferrer">Sign the petition</a>
 		</div>
 	</section>
 </div>
